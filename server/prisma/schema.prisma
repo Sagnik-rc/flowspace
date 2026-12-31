@@ -1,0 +1,146 @@
+// Prisma schema for FlowSpace
+// Run: npx prisma db push  (inside server/)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ─── USER ──────────────────────────────────────────────────────────────────────
+model User {
+  id           Int          @id @default(autoincrement())
+  name         String
+  email        String       @unique
+  passwordHash String?      // null for OAuth-only accounts
+  provider     String       @default("email") // email | google | github
+  isPro        Boolean      @default(false)
+  subPlan      String?      // monthly | annual | null
+  createdAt    DateTime     @default(now())
+
+  settings     UserSettings?
+  notes        Note[]
+  vaultNotes   VaultNote[]
+  pomSessions  PomSession[]
+  tasks        Task[]
+  codeFolders  CodeFolder[]
+  codeTabs     CodeTab[]
+  files        UploadedFile[]
+}
+
+// ─── USER SETTINGS ─────────────────────────────────────────────────────────────
+model UserSettings {
+  id         Int     @id @default(autoincrement())
+  userId     Int     @unique
+  user       User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mode       String  @default("dark")
+  accent     String  @default("#7c5cfc")
+  bodyFont   String  @default("Outfit")
+  fontSize   Int     @default(15)
+  bgImage    String? // base64 or URL
+  vaultPinHash String? // bcrypt hash of vault PIN
+  autoLockSecs Int   @default(0)
+}
+
+// ─── NOTES ─────────────────────────────────────────────────────────────────────
+model Note {
+  id     Int         @id @default(autoincrement())
+  userId Int
+  user   User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title  String      @default("Untitled Note")
+  date   String
+  blocks NoteBlock[]
+}
+
+model NoteBlock {
+  id       Int     @id @default(autoincrement())
+  noteId   Int
+  note     Note    @relation(fields: [noteId], references: [id], onDelete: Cascade)
+  type     String  @default("text")   // text | heading | bullet | todo | image | file | code | divider
+  content  String  @default("")
+  checked  Boolean @default(false)
+  src      String? // base64 image
+  fileSize String?
+  fileType String?
+  blockOrder Int    @default(0)
+}
+
+// ─── VAULT ─────────────────────────────────────────────────────────────────────
+model VaultNote {
+  id     Int          @id @default(autoincrement())
+  userId Int
+  user   User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title  String       @default("🔒 Secret")
+  blocks VaultBlock[]
+}
+
+model VaultBlock {
+  id         Int       @id @default(autoincrement())
+  vaultNoteId Int
+  vaultNote  VaultNote @relation(fields: [vaultNoteId], references: [id], onDelete: Cascade)
+  type       String    @default("text")
+  content    String    @default("")
+  src        String?
+  fileSize   String?
+  blockOrder Int       @default(0)
+}
+
+// ─── POMODORO ──────────────────────────────────────────────────────────────────
+model PomSession {
+  id        Int    @id @default(autoincrement())
+  userId    Int
+  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fmtName   String
+  fmtEmoji  String @default("🍅")
+  sessions  Int
+  tasksJson String @default("[]") // JSON serialized task array
+  endTime   String
+  endDate   String
+  createdAt DateTime @default(now())
+}
+
+model Task {
+  id     Int     @id @default(autoincrement())
+  userId Int
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title  String
+  done   Boolean @default(false)
+  taskOrder Int  @default(0)
+}
+
+// ─── CODE EDITOR ───────────────────────────────────────────────────────────────
+model CodeFolder {
+  id     Int       @id @default(autoincrement())
+  userId Int
+  user   User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name   String
+  tabs   CodeTab[]
+}
+
+model CodeTab {
+  id       Int         @id @default(autoincrement())
+  userId   Int
+  user     User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  folderId Int?
+  folder   CodeFolder? @relation(fields: [folderId], references: [id], onDelete: SetNull)
+  name     String
+  code     String      @default("")
+  lang     String      @default("javascript")
+}
+
+// ─── FILES ─────────────────────────────────────────────────────────────────────
+model UploadedFile {
+  id        Int    @id @default(autoincrement())
+  userId    Int
+  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String
+  size      String // formatted: "1.2 MB"
+  type      String
+  date      String
+  emoji     String @default("📁")
+  diskPath  String // path on server disk (for deletion)
+  createdAt DateTime @default(now())
+}
