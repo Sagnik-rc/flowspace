@@ -77,6 +77,6 @@ Install external GitHub Apps here:
 - Snyk: https://github.com/marketplace/snyk
 - GitGuardian: https://github.com/marketplace/gitguardian
 
-After installing SonarQube Cloud, create repository variables named `SONAR_ORGANIZATION` and `SONAR_PROJECT_KEY`, plus the `SONAR_TOKEN` secret. The SonarQube job will remain unavailable until those values are configured; no token is committed to the repository.
+After installing SonarQube Cloud, create repository variables named `SONAR_ORGANIZATION` and `SONAR_PROJECT_KEY`, plus the `SONAR_TOKEN` secret. The SonarQube job will remain unavailable until those values are configured; no token is committed to the repository. The project metadata is read from `sonar-project.properties`.
 
 Environment checks should validate variable names and safe configuration shape only. They must never print secret values. Production deployment should use protected environments, required reviewers and a separate deployment workflow.
