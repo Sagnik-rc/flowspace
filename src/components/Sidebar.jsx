@@ -29,8 +29,8 @@ export default function Sidebar() {
     >
       {/* Logo */}
       <div onClick={() => setSec("dashboard")} style={{ display: "flex", alignItems: "center", gap: "12px", padding: "12px 6px 24px", overflow: "hidden", flexShrink: 0, cursor: "pointer" }}>
-        <img src="/flowspace.svg" alt="FlowSpace logo" style={{ width: "36px", height: "36px", borderRadius: "10px", flexShrink: 0, background: `linear-gradient(135deg,${accent},#00e5ff)`, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: `0 0 20px ${accent}60` }} />
-        <span style={{ fontFamily: "Syne", fontWeight: 800, fontSize: "20px", color: T.text, whiteSpace: "nowrap" }}>FlowSpace</span>
+          <div style={{ width: "36px", height: "36px", borderRadius: "10px", flexShrink: 0, background: `linear-gradient(135deg,${accent},#c5f76b)`, display: "grid", placeItems: "center", color: T.bg, fontWeight: 900, boxShadow: `0 0 20px ${accent}60` }}>✦</div>
+        <span style={{ fontFamily: "Syne", fontWeight: 800, fontSize: "20px", color: T.text, whiteSpace: "nowrap" }}>Respawn</span>
       </div>
 
       {/* User card */}
