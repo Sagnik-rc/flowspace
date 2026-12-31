@@ -2,7 +2,7 @@
 
 ## Current milestone
 
-January 2, 2027: Landing and Familiar introduction
+January 3, 2027: Onboarding and roadmap foundation
 
 ## Completed
 
@@ -13,6 +13,10 @@ January 2, 2027: Landing and Familiar introduction
 - Respawn public landing page implemented.
 - Familiar introduction with local customization persistence implemented.
 - FlowSpace landing/sidebar branding replaced with Respawn branding.
+- Conversational onboarding captures a Main Quest, motivation and daily availability.
+- Onboarding state persists locally for the authenticated user flow.
+- Deterministic roadmap preview creates reviewable quest steps and XP values.
+- Roadmap approval persists the approved route locally.
 
 ## In progress
 
