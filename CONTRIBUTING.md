@@ -67,4 +67,16 @@ Recommended GitHub Actions and bots:
 - Renovate instead of Dependabot if more detailed dependency grouping is needed.
 - A custom CI workflow for lint, build, backend tests, schema validation and environment checks.
 
+Repository-side workflows have been added under `.github/workflows/` for CI, CodeQL, Gitleaks and SonarQube Cloud. Dependabot is configured in `.github/dependabot.yml`. CodeRabbit configuration is stored in `.coderabbit.yaml`.
+
+Install external GitHub Apps here:
+
+- SonarQube Cloud: https://sonarcloud.io/
+- CodeRabbit: https://github.com/marketplace/coderabbitai
+- Qodo: https://github.com/marketplace/qodo-merge
+- Snyk: https://github.com/marketplace/snyk
+- GitGuardian: https://github.com/marketplace/gitguardian
+
+After installing SonarQube Cloud, create repository variables named `SONAR_ORGANIZATION` and `SONAR_PROJECT_KEY`, plus the `SONAR_TOKEN` secret. The SonarQube job will remain unavailable until those values are configured; no token is committed to the repository. The project metadata is read from `sonar-project.properties`.
+
 Environment checks should validate variable names and safe configuration shape only. They must never print secret values. Production deployment should use protected environments, required reviewers and a separate deployment workflow.

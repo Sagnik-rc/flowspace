@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: "en-US"
+early_access: false
+reviews:
+  profile: "chill"
+  path_instructions:
+    - path: "src/**"
+      instructions: |
+        Check accessibility, responsive behavior, React state ownership and Respawn terminology.
+    - path: "server/**"
+      instructions: |
+        Check authorization, input validation, idempotency, privacy and server-side business rules.
+
