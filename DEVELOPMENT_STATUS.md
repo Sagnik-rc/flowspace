@@ -29,8 +29,9 @@ Day 1 — January 1, 2027: Foundation
 
 ## Verification
 
-- Recovery checkpoint: passed.
-- Day 1 lint/build verification: pending after foundation changes.
+- Recovery checkpoint: passed (`92ebc7e`).
+- `npm.cmd run lint`: failed with 87 pre-existing FlowSpace/server lint errors; no new lint errors were introduced by `src/respawn/design.js`.
+- `npm.cmd run build`: passed with Vite production output generated successfully.
 
 ## Deadline risk
 
