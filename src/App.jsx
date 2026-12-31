@@ -24,6 +24,7 @@ import Vault         from "./sections/Vault";
 import Settings      from "./sections/Settings";
 import Landing       from "./sections/Landing";
 import FamiliarIntro from "./sections/FamiliarIntro";
+import Onboarding   from "./sections/Onboarding";
 
 // Modals
 import { AuthModal, SpotifyModal, CalendarModal,
@@ -35,6 +36,7 @@ const SECTION_MAP = { dashboard: Dashboard, notes: Notes, focus: Focus,
 export default function App() {
   const { T, accent, dark, bodyFont, fontSize, bgImage, sec, onSideEnter, user } = useApp();
   const [familiarReady, setFamiliarReady] = useState(() => localStorage.getItem("respawn-familiar-ready") === "true");
+  const [onboardingReady, setOnboardingReady] = useState(() => localStorage.getItem("respawn-onboarding-ready") === "true");
   const ActiveSection = SECTION_MAP[sec] || Dashboard;
   const isLanding = !user;
 
@@ -68,6 +70,8 @@ export default function App() {
         <Landing />
       ) : !familiarReady ? (
         <FamiliarIntro onComplete={(familiar) => { localStorage.setItem("respawn-familiar-ready", "true"); localStorage.setItem("respawn-familiar", JSON.stringify(familiar)); setFamiliarReady(true); }} />
+      ) : !onboardingReady ? (
+        <Onboarding onComplete={(answers) => { localStorage.setItem("respawn-onboarding-ready", "true"); localStorage.setItem("respawn-onboarding", JSON.stringify(answers)); setOnboardingReady(true); }} />
       ) : (
         <>
           {/* ── Sidebar hover trigger ──────────────────────────────────── */}
