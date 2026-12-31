@@ -23,6 +23,7 @@ import Files         from "./sections/Files";
 import Vault         from "./sections/Vault";
 import Settings      from "./sections/Settings";
 import Landing       from "./sections/Landing";
+import FamiliarIntro from "./sections/FamiliarIntro";
 
 // Modals
 import { AuthModal, SpotifyModal, CalendarModal,
@@ -33,6 +34,7 @@ const SECTION_MAP = { dashboard: Dashboard, notes: Notes, focus: Focus,
 
 export default function App() {
   const { T, accent, dark, bodyFont, fontSize, bgImage, sec, onSideEnter, user } = useApp();
+  const [familiarReady, setFamiliarReady] = useState(() => localStorage.getItem("respawn-familiar-ready") === "true");
   const ActiveSection = SECTION_MAP[sec] || Dashboard;
   const isLanding = !user;
 
@@ -64,6 +66,8 @@ export default function App() {
 
       {isLanding ? (
         <Landing />
+      ) : !familiarReady ? (
+        <FamiliarIntro onComplete={(familiar) => { localStorage.setItem("respawn-familiar-ready", "true"); localStorage.setItem("respawn-familiar", JSON.stringify(familiar)); setFamiliarReady(true); }} />
       ) : (
         <>
           {/* ── Sidebar hover trigger ──────────────────────────────────── */}
